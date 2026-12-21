@@ -1,0 +1,83 @@
+<mujoco model="panda_assembly">
+
+    <compiler angle="radian"
+              meshdir="models/assembly_parts"/>
+
+    <option timestep="0.002"
+            gravity="0 0 -9.81"/>
+
+    <visual>
+        <headlight diffuse="0.8 0.8 0.8"
+                   ambient="0.3 0.3 0.3"/>
+    </visual>
+
+    <asset>
+
+        <mesh name="base"
+              file="part_01_base_flange.stl"
+              scale="0.001 0.001 0.001"/>
+        <mesh name="ring"
+              file="part_02_spacer_ring.stl"
+              scale="0.001 0.001 0.001"/>
+        <mesh name="cap"
+              file="part_03_top_cap.stl"
+              scale="0.001 0.001 0.001"/>
+    </asset>
+
+    <worldbody>
+
+        <light pos="0 0 2"/>
+        <camera name="overview"
+                pos="0.8 -1.2 0.8"
+                xyaxes="1 0 0 0 0.5 1"/>
+
+        <geom name="floor"
+              type="plane"
+              size="2 2 0.1"
+              pos="0 0 0"/>
+
+        <!-- Base flange -->
+
+        <body name="base"
+              pos="0.35 0 0.01">
+
+            <freejoint/>
+
+            <geom type="mesh"
+                  mesh="base"
+                  mass="0.5"
+                  rgba="0.65 0.65 0.68 1"/>
+
+        </body>
+
+        <!-- Spacer ring -->
+
+        <body name="ring"
+              pos="0.55 0 0.01">
+
+            <freejoint/>
+
+            <geom type="mesh"
+                  mesh="ring"
+                  mass="0.3"
+                  rgba="0.3 0.35 0.4 1"/>
+
+        </body>
+
+        <!-- Top cap -->
+
+        <body name="cap"
+              pos="0.75 0 0.01">
+
+            <freejoint/>
+
+            <geom type="mesh"
+                  mesh="cap"
+                  mass="0.3"
+                  rgba="0.8 0.8 0.82 1"/>
+
+        </body>
+
+    </worldbody>
+
+</mujoco>

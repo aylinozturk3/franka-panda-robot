@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary MuJoCo files
+mjmodel.mjb
+MJMODEL.TXT
+
+# Python environment
+venv/
